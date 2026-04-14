@@ -275,7 +275,7 @@ data_requirements = [
     ("Class balance",           "Roughly equal spam/ham or use resampling"),
 ]
 
-print(f"{'Data Type':<25} {'Why It's Needed'}")
+print(f"{'Data Type':<25} {'Why It\'s Needed'}")
 print("-" * 60)
 for dtype, reason in data_requirements:
     print(f"  {dtype:<23} {reason}")

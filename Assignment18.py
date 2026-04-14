@@ -6,6 +6,7 @@ Description :Collect 20 messy sentences and identify slang, emojis, typos; expla
 """
 import re
 import json
+from pathlib import Path
 
 # ─────────────────────────────────────────────────────────────
 # 1. 20 MESSY SENTENCES
@@ -184,10 +185,14 @@ for i, (sent, ann) in enumerate(zip(sentences, annotations), 1):
     print()
 
 # Save JSON for the Word doc builder
-with open("/tmp/text_challenges_data.json", "w", encoding="utf-8") as f:
+output_dir = Path(__file__).resolve().parent / "outputs"
+output_dir.mkdir(parents=True, exist_ok=True)
+output_path = output_dir / "text_challenges_data.json"
+
+with output_path.open("w", encoding="utf-8") as f:
     json.dump({"sentences": sentences, "annotations": annotations,
                "stats": {"slang": total_slang,
                          "emojis": total_emojis,
                          "typos": total_typos}}, f, ensure_ascii=False, indent=2)
 
-print("✅ Data saved → /tmp/text_challenges_data.json")
+print(f"✅ Data saved → {output_path}")

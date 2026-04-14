@@ -10,11 +10,15 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.gridspec import GridSpec
+from pathlib import Path
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import silhouette_score
 import warnings
 warnings.filterwarnings("ignore")
+
+OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ─────────────────────────────────────────────────────
 # 1. CREATE MALL CUSTOMER DATASET
@@ -269,17 +273,19 @@ for i, ((title, desc), col) in enumerate(zip(descriptions, sorted_colors)):
     ax5.text(0.06, y_pos - 0.025, desc, transform=ax5.transAxes,
              fontsize=7.5, color=FG, va="center", alpha=0.85)
 
-plt.savefig("/mnt/user-data/outputs/customer_segmentation.png",
+plot_path = OUTPUT_DIR / "customer_segmentation.png"
+plt.savefig(plot_path,
             dpi=150, bbox_inches="tight", facecolor=BG)
-print("\n✅ Plot saved → customer_segmentation.png")
+print(f"\n✅ Plot saved → {plot_path}")
 plt.show()
 
 # ─────────────────────────────────────────────────────
 # 7. SAVE SEGMENTED DATA TO CSV
 # ─────────────────────────────────────────────────────
 df_out = df[["CustomerID","Gender","Age","AnnualIncome","SpendingScore","Cluster","Segment"]]
-df_out.to_csv("/mnt/user-data/outputs/customer_segments.csv", index=False)
-print("✅ Data  saved → customer_segments.csv")
+csv_path = OUTPUT_DIR / "customer_segments.csv"
+df_out.to_csv(csv_path, index=False)
+print(f"✅ Data  saved → {csv_path}")
 
 print("\n── Final Segment Counts ──────────────────────────")
 print(df.groupby("Segment")["CustomerID"].count().to_string())

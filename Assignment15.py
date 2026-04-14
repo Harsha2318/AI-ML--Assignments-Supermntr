@@ -6,9 +6,13 @@ Description : Draw a decision tree predicting whether you should play outside.
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
+from pathlib import Path
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from sklearn.tree import DecisionTreeClassifier, export_text
 from sklearn import tree
+
+OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ─────────────────────────────────────────────
 # 1. DATASET
@@ -132,7 +136,7 @@ draw_node(ax2, 5, 9.0, "Weather?", C_DECISION, w=2.0)
 # Level 1
 draw_node(ax2, 2.2, 7.2, "Wind?", C_DECISION)          # Sunny branch
 draw_node(ax2, 5.0, 7.2, "Wind?", C_DECISION)          # Cloudy branch
-draw_node(ax2, 7.8, 7.2, "🌧 Rainy", C_NO, w=2.0)     # Rainy → NO
+draw_node(ax2, 7.8, 7.2, "Rainy", C_NO, w=2.0)     # Rainy → NO
 
 # Arrows L0 → L1
 arrow(ax2, 5, 9.0, 2.2, 7.2, "Sunny",  "left")
@@ -194,7 +198,7 @@ plt.suptitle(
 )
 plt.tight_layout(pad=2.0)
 
-out_path = "/mnt/user-data/outputs/decision_tree_play_outside.png"
+out_path = OUTPUT_DIR / "decision_tree_play_outside.png"
 plt.savefig(out_path, dpi=150, bbox_inches="tight", facecolor="#FFFDF5")
 print(f"\n✅ Diagram saved → {out_path}")
 plt.show()

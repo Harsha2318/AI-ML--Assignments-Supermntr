@@ -130,6 +130,7 @@ def print_report(results: list[dict]) -> None:
         print(f"  {r['operation']:<16} {bar:<25} {label}")
 
     # ── Observations ────
+    fastest = max(results, key=lambda r: r["speedup"])
     avg_speed  = sum(r["speedup"] for r in results) / len(results)
     total_list = sum(r["list_ms"] for r in results)
     total_np   = sum(r["numpy_ms"] for r in results)
